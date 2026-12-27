@@ -1,44 +1,91 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no">
-<title>Dali Medicine Store — Smart Pharmacy App</title><link rel="manifest" href="manifest.json">
+<title>Dali Medicine Store — Enterprise Pharmacy OS</title><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#060b19">
 <style>
-*{box-sizing:border-box;font-family:sans-serif;margin:0;padding:0}
-body{background:#070b19;color:#fff;padding:12px}
-.wrap{max-width:760px;margin:0 auto}
-.hdr{background:linear-gradient(135deg,#0284c7,#0f172a);padding:14px;border-radius:14px;border:1px solid #38bdf8;display:flex;justify-content:space-between;align-items:center}
-.tabs{display:flex;gap:6px;margin:10px 0}
-.tb{flex:1;padding:9px;border-radius:10px;border:1px solid #334155;background:#0f172a;color:#94a3b8;font-weight:700;font-size:.8rem}
-.tb.act{background:#0284c7;color:#fff;border-color:#38bdf8}
-.card{background:#0f172a;border:1px solid #1e293b;border-radius:14px;padding:14px;margin-bottom:10px}
-.row{display:flex;justify-content:space-between;align-items:center;padding:9px;border-bottom:1px solid #1e293b}
-.exp-red{background:rgba(220,38,38,.18);border-left:4px solid #ef4444}
-input,textarea{width:100%;padding:10px;border-radius:9px;border:1px solid #334155;background:#020617;color:#fff;margin-top:6px}
-.btn{padding:10px 14px;border-radius:10px;border:none;font-weight:700;color:#fff;cursor:pointer;margin-top:8px;width:100%}
+*{box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{background:radial-gradient(circle at top,#0f1f3d,#060b19 60%);color:#f8fafc;min-height:100vh;padding-bottom:82px}
+.wrap{max-width:820px;margin:0 auto;padding:12px}
+.hdr{background:linear-gradient(135deg,rgba(14,165,233,.22),rgba(15,23,42,.95));backdrop-filter:blur(12px);padding:14px 16px;border-radius:18px;border:1px solid rgba(56,189,248,.35);display:flex;justify-content:space-between;align-items:center;box-shadow:0 8px 30px rgba(2,132,199,.18)}
+.logo{font-size:1.18rem;font-weight:800;background:linear-gradient(90deg,#fff,#38bdf8,#fbbf24);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.sub{font-size:.7rem;color:#94a3b8;margin-top:2px}
+.sync-btn{background:rgba(56,189,248,.15);color:#38bdf8;border:1px solid rgba(56,189,248,.4);padding:7px 12px;border-radius:11px;font-weight:700;font-size:.78rem}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:12px 0}
+.st{background:rgba(15,23,42,.88);border:1px solid rgba(51,65,85,.8);border-radius:14px;padding:10px 6px;text-align:center;box-shadow:0 4px 15px rgba(0,0,0,.25)}
+.st b{font-size:1.1rem;display:block}
+.st span{font-size:.66rem;color:#94a3b8;font-weight:600}
+.card{background:rgba(15,23,42,.92);border:1px solid rgba(56,189,248,.18);border-radius:18px;padding:14px;margin-bottom:12px;box-shadow:0 8px 24px rgba(0,0,0,.3)}
+.ctitle{font-size:.9rem;font-weight:800;color:#38bdf8;margin-bottom:8px;display:flex;align-items:center;gap:6px}
+.row{display:flex;justify-content:space-between;align-items:center;padding:10px;border-radius:12px;background:rgba(2,6,23,.55);border:1px solid rgba(51,65,85,.5);margin-bottom:7px;gap:8px}
+.exp-red{background:linear-gradient(90deg,rgba(220,38,38,.22),rgba(15,23,42,.8));border:1px solid rgba(239,68,68,.55)}
+input,textarea{width:100%;padding:11px 12px;border-radius:12px;border:1px solid #334155;background:#020617;color:#fff;margin-top:7px;font-size:.92rem;outline:none}
+input:focus,textarea:focus{border-color:#38bdf8;box-shadow:0 0 10px rgba(56,189,248,.2)}
+.btn{padding:12px;border-radius:13px;border:none;font-weight:800;color:#fff;cursor:pointer;margin-top:10px;width:100%;font-size:.9rem;letter-spacing:.3px;box-shadow:0 4px 15px rgba(0,0,0,.3)}
+.sm{padding:6px 9px;border-radius:9px;border:none;font-weight:700;font-size:.72rem;cursor:pointer;color:#fff}
+.nav{position:fixed;bottom:0;left:0;right:0;background:rgba(10,16,32,.97);backdrop-filter:blur(14px);border-top:1px solid rgba(56,189,248,.25);display:grid;grid-template-columns:repeat(4,1fr);padding:6px 8px;z-index:40}
+.nb{background:none;border:none;color:#64748b;font-size:.68rem;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px}
+.nb.act{color:#38bdf8}
+.nb i{font-style:normal;font-size:1.2rem}
+.brand-ft{text-align:center;font-size:.68rem;color:#64748b;margin:10px 0 6px}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <div class="hdr"><div><b style="font-size:1.15rem">💊 Dali Medicine Store</b><div style="font-size:.72rem;color:#bae6fd">Smart Expiry Alert & Odia Pharmacy AI • By Sapan Sir</div></div><button onclick="loadStock()" style="background:#0f172a;color:#38bdf8;border:1px solid #38bdf8;padding:6px 10px;border-radius:8px;font-weight:700">↻ Sync</button></div>
-  <div class="tabs"><button class="tb act" id="t0" onclick="sw(0)">⚠️ Expiry & Stock</button><button class="tb" id="t1" onclick="sw(1)">📷 Bill Photo Scan</button><button class="tb" id="t2" onclick="sw(2)">🗣️ Odia AI / Order</button></div>
-  <div id="p0"><div class="card"><b style="color:#fbbf24">📋 Medicine Expiry Tracker (Sorted Nearest First):</b><div id="sList" style="margin-top:8px;font-size:.88rem">Loading stock...</div></div><div class="card"><b style="color:#38bdf8">➕ Quick Manual Add:</b><input id="mNam" placeholder="Medicine Name (e.g. Dolo 650)"><input id="mExp" type="date"><div style="display:flex;gap:6px"><input id="mMrp" type="number" placeholder="MRP ₹"><input id="mQty" type="number" placeholder="Qty"></div><button class="btn" style="background:#059669" onclick="addMed()">✅ Save Medicine</button></div></div>
-  <div id="p1" style="display:none"><div class="card"><b style="color:#38bdf8">📷 Wholesale Bill Photo Auto-Entry:</b><p style="font-size:.78rem;color:#94a3b8;margin-top:4px">ହୋଲସେଲର୍ ବିଲ୍ ର ଫଟୋ ଉଠାନ୍ତୁ—AI ଆପେଆପେ ସମସ୍ତ ଔଷଧ ଓ Expiry Date ସେଭ୍ କରିଦେବ!</p><input type="file" id="bFile" accept="image/*" onchange="scanBill(this)"><div id="scanMsg" style="margin-top:10px;color:#34d399;font-size:.85rem"></div></div></div>
-  <div id="p2" style="display:none"><div class="card"><b style="color:#38bdf8">🗣️ ଓଡ଼ିଆ ଔଷଧ ବୁଝାଳି AI (Odia Medicine Guide):</b><textarea id="aiQ" rows="2" placeholder="ଔଷଧର ନାଁ ଲେଖନ୍ତୁ କିମ୍ବା ଫଟୋ ଦିଅନ୍ତୁ..."></textarea><input type="file" id="mFile" accept="image/*" onchange="readMedImg(this)"><button class="btn" style="background:#0284c7" onclick="askPh()">🔍 ଓଡ଼ିଆରେ ବୁଝନ୍ତୁ</button><div id="aiOut" style="margin-top:10px;white-space:pre-wrap;font-size:.9rem;line-height:1.6;color:#e2e8f0"></div></div><div class="card" style="border-color:#22c55e"><b style="color:#4ade80">📲 ଘରେ ବସି ଔଷଧ ମଗାନ୍ତୁ (Customer WhatsApp Order):</b><input id="cOrd" placeholder="ଗ୍ରାହକଙ୍କ ନାମ ଓ ଔଷଧର ନାଁ ଲେଖନ୍ତୁ..."><button class="btn" style="background:#16a34a" onclick="waOrd()">📲 Send Order on WhatsApp</button></div></div>
+  <div class="hdr"><div><div class="logo">💊 Dali Medicine Store</div><div class="sub">✨ Enterprise Pharmacy OS • Developed by Sapan Sir</div></div><button class="sync-btn" onclick="loadAll()">↻ Sync</button></div>
+  <div class="stats">
+    <div class="st"><b id="kTot" style="color:#38bdf8">0</b><span>Total Meds</span></div>
+    <div class="st"><b id="kExp" style="color:#f87171">0</b><span>Expiring ⚠️</span></div>
+    <div class="st"><b id="kOrd" style="color:#fbbf24">0</b><span>To Order 🛒</span></div>
+    <div class="st"><b id="kUdh" style="color:#f472b6">₹0</b><span>Udhaar 📒</span></div>
+  </div>
+  <div id="p0">
+    <div class="card"><div class="ctitle">🔍 Instant Search & Expiry Tracker</div><input id="srch" placeholder="Search medicine name..." oninput="renderStock()" style="margin-top:0;margin-bottom:9px"><div id="sList" style="font-size:.86rem">Loading...</div></div>
+    <div class="card"><div class="ctitle">➕ Add New Medicine</div><input id="mNam" placeholder="Medicine Name (e.g. Dolo 650)"><input id="mExp" type="date"><div style="display:flex;gap:7px"><input id="mMrp" type="number" placeholder="MRP ₹"><input id="mQty" type="number" placeholder="Qty"></div><button class="btn" style="background:linear-gradient(135deg,#059669,#10b981)" onclick="addMed()">✅ Save to Digital Stock</button></div>
+  </div>
+  <div id="p1" style="display:none">
+    <div class="card"><div class="ctitle" style="color:#fbbf24">🛒 Wholesale Order List (ସରିଯାଇଥିବା ଔଷଧ)</div><p style="font-size:.76rem;color:#94a3b8;margin-bottom:8px">Tap '🛒 ସରିଗଲା' on any medicine to add it here automatically:</p><div id="oList" style="font-size:.88rem"></div><button class="btn" style="background:linear-gradient(135deg,#16a34a,#22c55e)" onclick="sendWholesaleWa()">📲 Send Order List on WhatsApp</button></div>
+  </div>
+  <div id="p2" style="display:none">
+    <div class="card"><div class="ctitle" style="color:#f472b6">📒 Digital ବାକି ଖାତା (Customer Credit)</div><input id="uNam" placeholder="Customer Full Name"><div style="display:flex;gap:7px"><input id="uMob" type="tel" maxlength="10" placeholder="10-Digit Mobile"><input id="uAmt" type="number" placeholder="Amount ₹"></div><input id="uNot" placeholder="Medicine / Note"><button class="btn" style="background:linear-gradient(135deg,#db2777,#ec4899)" onclick="addUdh()">➕ Add to Udhaar Register</button></div>
+    <div class="card"><div class="ctitle" style="color:#fbbf24">💰 Pending Payments</div><div id="uList" style="font-size:.86rem"></div></div>
+  </div>
+  <div id="p3" style="display:none">
+    <div class="card"><div class="ctitle">📷 AI Wholesale Bill Scanner</div><p style="font-size:.76rem;color:#94a3b8">Upload wholesale bill photo—AI extracts all medicines & expiry dates automatically:</p><input type="file" id="bFile" accept="image/*" onchange="scanBill(this)"><div id="scanMsg" style="margin-top:8px;color:#34d399;font-weight:700;font-size:.85rem"></div></div>
+    <div class="card"><div class="ctitle">🗣️ ଓଡ଼ିଆ ଔଷଧ ବୁଝାଳି AI (Odia Guide)</div><textarea id="aiQ" rows="2" placeholder="ଔଷଧର ନାଁ ଲେଖନ୍ତୁ କିମ୍ବା ଫଟୋ ଦିଅନ୍ତୁ..."></textarea><input type="file" id="mFile" accept="image/*" onchange="readMedImg(this)"><button class="btn" style="background:linear-gradient(135deg,#0284c7,#6366f1)" onclick="askPh()">🔍 ଓଡ଼ିଆରେ ବୁଝନ୍ତୁ</button><div id="aiOut" style="margin-top:10px;white-space:pre-wrap;font-size:.88rem;line-height:1.65;color:#e2e8f0"></div></div>
+    <div class="card" style="border-color:rgba(34,197,94,.4)"><div class="ctitle" style="color:#4ade80">📲 Customer Home Delivery Order</div><input id="cOrd" placeholder="ଗ୍ରାହକଙ୍କ ନାମ ଓ ଔଷଧର ନାଁ..."><button class="btn" style="background:linear-gradient(135deg,#15803d,#22c55e)" onclick="waOrd()">📲 Order via WhatsApp</button></div>
+  </div>
+  <div class="brand-ft">Powered by <b>NitiAstra Tech</b> • Sri Sapan Kumar Patra Sir</div>
+</div>
+<div class="nav">
+  <button class="nb act" id="n0" onclick="sw(0)"><i>⚠️</i>Expiry</button>
+  <button class="nb" id="n1" onclick="sw(1)"><i>🛒</i>Orders</button>
+  <button class="nb" id="n2" onclick="sw(2)"><i>📒</i>Udhaar</button>
+  <button class="nb" id="n3" onclick="sw(3)"><i>🤖</i>AI Scan</button>
 </div>
 <script>
 const B=atob("aHR0cHM6Ly9kYWxpbWVkaS1icmFpbi5zYXBhbnBhdHJhNzkud29ya2Vycy5kZXY=");
 const WA=atob("aHR0cHM6Ly9hcGkud2hhdHNhcHAuY29tL3NlbmQ/dGV4dD0=");
-let mImg=null;
-function sw(n){[0,1,2].forEach(i=>{document.getElementById("p"+i).style.display=i===n?"block":"none";document.getElementById("t"+i).classList.toggle("act",i===n);});}
-async function loadStock(){const r=await fetch(B);const d=await r.json();const el=document.getElementById("sList");if(!d.stock||!d.stock.length){el.innerHTML="<p style='color:#94a3b8'>No medicines added yet. Scan a bill photo!</p>";return;}const soon=new Date(Date.now()+45*86400000).toISOString().slice(0,10);el.innerHTML=d.stock.map(x=>`<div class="row ${x.expiry_date<=soon?'exp-red':''}"><div><b>${x.med_name}</b><div style="font-size:.74rem;color:${x.expiry_date<=soon?'#f87171':'#94a3b8'}">Exp: ${x.expiry_date} ${x.expiry_date<=soon?'⚠️ EXPIRING SOON':''} | MRP: ₹${x.mrp}</div></div><button onclick="delM(${x.id})" style="background:#dc2626;color:#fff;border:none;padding:4px 8px;border-radius:6px">✕</button></div>`).join("");}
-loadStock();
-async function addMed(){await fetch(B,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:"add",med_name:document.getElementById("mNam").value,expiry_date:document.getElementById("mExp").value,mrp:document.getElementById("mMrp").value,qty:document.getElementById("mQty").value})});document.getElementById("mNam").value="";loadStock();}
-async function delM(id){await fetch(B,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:"del",id})});loadStock();}
-function scanBill(el){const f=el.files[0];if(!f)return;document.getElementById("scanMsg").innerText="⏳ AI ବିଲ୍ ପଢ଼ୁଛି...";const r=new FileReader();r.onload=async v=>{const res=await fetch(B,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:"scan",image:v.target.result})});const d=await res.json();document.getElementById("scanMsg").innerText="✅ "+d.added+"ଟି ଔଷଧ ଆପେଆପେ ସେଭ୍ ହୋଇଗଲା!";loadStock();};r.readAsDataURL(f);}
-function readMedImg(el){const f=el.files[0];if(!f)return;const r=new FileReader();r.onload=v=>{mImg=v.target.result;};r.readAsDataURL(f);}
-async function askPh(){document.getElementById("aiOut").innerText="⏳ ଓଡ଼ିଆରେ ବୁଝାଉଛି...";const r=await fetch(B,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({question:document.getElementById("aiQ").value,image:mImg})});const d=await r.json();mImg=null;document.getElementById("aiOut").innerText=d.choices?.[0]?.message?.content||"Error";}
-function waOrd(){window.open(WA+encodeURIComponent("ନମସ୍କାର Dali Medicine Store! ମୁଁ ଏହି ଔଷଧ ଅର୍ଡର୍ କରିବାକୁ ଚାହୁଁଛି: "+document.getElementById("cOrd").value),"_blank");}
-</script>
-</body>
-</html>
+let mImg=null,allStock=[];
+function sw(n){[0,1,2,3].forEach(i=>{document.getElementById("p"+i).style.display=i===n?"block":"none";document.getElementById("n"+i).classList.toggle("act",i===n);});window.scrollTo(0,0);}
+function renderStock(){
+  const q=(document.getElementById("srch").value||"").toLowerCase();
+  const soon=new Date(Date.now()+45*86400000).toISOString().slice(0,10);
+  const f=allStock.filter(x=>x.med_name.toLowerCase().includes(q));
+  document.getElementById("sList").innerHTML=f.length?f.map(x=>{
+    const bad=x.expiry_date<=soon||x.expiry_date.includes("UNCLEAR");
+    return `<div class="row ${bad?'exp-red':''}"><div><b>${x.med_name}</b><div style="font-size:.73rem;color:${bad?'#f87171':'#94a3b8'}">Exp: ${x.expiry_date} ${bad?'⚠️ CHECK/EXPIRING':''} | MRP: ₹${x.mrp}</div></div><div style="display:flex;gap:5px"><button class="sm" style="background:${x.to_order?'#d97706':'#0284c7'}" onclick="togOrd(${x.id},${x.to_order?0:1})">${x.to_order?'✅ Added':'🛒 ସରିଗଲା'}</button><button class="sm" style="background:#dc2626" onclick="delM(${x.id})">✕</button></div></div>`;
+  }).join(""):"<p style='color:#94a3b8;text-align:center;padding:12px'>No medicines found. Add or scan a bill!</p>";
+}
+async function loadAll(){
+  const r=await fetch(B);const d=await r.json();allStock=d.stock||[];
+  const soon=new Date(Date.now()+45*86400000).toISOString().slice(0,10);
+  const expC=allStock.filter(x=>x.expiry_date<=soon||x.expiry_date.includes("UNCLEAR")).length;
+  const ords=allStock.filter(x=>x.to_order);
+  const udh=d.udhaar||[];let tot=0;udh.forEach(u=>tot+=Number(u.amount||0));
+  document.getElementById("kTot").innerText=allStock.length;
+  document.getElementById("kExp").innerText=expC;
+  document.getElementById("kOrd").innerText=ords.length;
+  document.getElementById("kUdh").innerText="₹"+tot;
+  renderStock();
+  document.getElementById("oList").innerHTML=ords.length?ords.map(x=>`<div class="row"><span>💊 <b>${x.med_name}</b></span><button class="sm" style="background:#16a34a" onclick="togOrd(${x.id},0)">✅ ଆଗଲା</button></div>`).join(""):"<p style='color:#94a3b8;text-align:center;padding:10px'>Order list is empty.</p>";
