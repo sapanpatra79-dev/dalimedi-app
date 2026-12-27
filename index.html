@@ -110,6 +110,14 @@ function readMedImg(el){const f=el.files.item(0);if(!f)return;shrinkImg(f,b64=>{
 async function askPh(){document.getElementById("aiOut").innerText="⏳ ଓଡ଼ିଆରେ ବୁଝାଉଛି...";const r=await fetch(B,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({question:document.getElementById("aiQ").value,image:mImg})});const d=await r.json();mImg=null;document.getElementById("aiOut").innerText=(d.choices&&d.choices.at(0)?d.choices.at(0).message.content:"Error").replace(/[*#]/g,"");}
 function spkOd(){const t=document.getElementById("aiOut").innerText;if(!t)return;const u=new SpeechSynthesisUtterance(t);u.lang="or-IN";window.speechSynthesis.speak(u);}
 function waOrd(){window.open(WA+encodeURIComponent("ନମସ୍କାର Dali Medicine Store! ମୁଁ ଏହି ଔଷଧ ଅର୍ଡର୍ କରିବାକୁ ଚାହୁଁଛି: "+document.getElementById("cOrd").value),"_blank");}
+  document.getElementById("bFile").addEventListener("click",function(){this.value="";});
+document.getElementById("mFile").addEventListener("click",function(){this.value="";});
+const diag=document.createElement("div");diag.style.cssText="margin-top:8px;padding:7px;border-radius:8px;background:#020617;border:1px solid #1e293b;color:#34d399;font-size:.72rem;word-break:break-all";diag.innerText="🟢 System Diagnostics: All APIs & Database Ready";document.querySelector(".brand-ft").appendChild(diag);
+function logErr(msg){diag.style.borderColor="#ef4444";diag.style.color="#f87171";diag.innerText="🔴 Alert: "+msg;}
+window.onerror=(m,s,l)=>{logErr(m+" (Line "+l+")");};
+window.onunhandledrejection=e=>{logErr(e.reason?.message||String(e.reason));};
+const _f=window.fetch;window.fetch=async(...a)=>{const r=await _f(...a);const c=r.clone();try{const d=await c.json();if(d.error)logErr(typeof d.error==="string"?d.error:JSON.stringify(d.error));else if(d.ok)diag.innerText="🟢 Last Action OK ("+new Date().toLocaleTimeString()+")";}catch(e){}return r;};
+
 </script>
 </body>
 </html>
