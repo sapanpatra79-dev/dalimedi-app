@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no">
+<title>Dali Medicine Store — Smart Pharmacy App</title><link rel="manifest" href="manifest.json">
+<style>
+*{box-sizing:border-box;font-family:sans-serif;margin:0;padding:0}
+body{background:#070b19;color:#fff;padding:12px}
+.wrap{max-width:760px;margin:0 auto}
+.hdr{background:linear-gradient(135deg,#0284c7,#0f172a);padding:14px;border-radius:14px;border:1px solid #38bdf8;display:flex;justify-content:space-between;align-items:center}
+.tabs{display:flex;gap:6px;margin:10px 0}
+.tb{flex:1;padding:9px;border-radius:10px;border:1px solid #334155;background:#0f172a;color:#94a3b8;font-weight:700;font-size:.8rem}
+.tb.act{background:#0284c7;color:#fff;border-color:#38bdf8}
+.card{background:#0f172a;border:1px solid #1e293b;border-radius:14px;padding:14px;margin-bottom:10px}
+.row{display:flex;justify-content:space-between;align-items:center;padding:9px;border-bottom:1px solid #1e293b}
+.exp-red{background:rgba(220,38,38,.18);border-left:4px solid #ef4444}
+input,textarea{width:100%;padding:10px;border-radius:9px;border:1px solid #334155;background:#020617;color:#fff;margin-top:6px}
+.btn{padding:10px 14px;border-radius:10px;border:none;font-weight:700;color:#fff;cursor:pointer;margin-top:8px;width:100%}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hdr"><div><b style="font-size:1.15rem">💊 Dali Medicine Store</b><div style="font-size:.72rem;color:#bae6fd">Smart Expiry Alert & Odia Pharmacy AI • By Sapan Sir</div></div><button onclick="loadStock()" style="background:#0f172a;color:#38bdf8;border:1px solid #38bdf8;padding:6px 10px;border-radius:8px;font-weight:700">↻ Sync</button></div>
+  <div class="tabs"><button class="tb act" id="t0" onclick="sw(0)">⚠️ Expiry & Stock</button><button class="tb" id="t1" onclick="sw(1)">📷 Bill Photo Scan</button><button class="tb" id="t2" onclick="sw(2)">🗣️ Odia AI / Order</button></div>
+  <div id="p0"><div class="card"><b style="color:#fbbf24">📋 Medicine Expiry Tracker (Sorted Nearest First):</b><div id="sList" style="margin-top:8px;font-size:.88rem">Loading stock...</div></div><div class="card"><b style="color:#38bdf8">➕ Quick Manual Add:</b><input id="mNam" placeholder="Medicine Name (e.g. Dolo 650)"><input id="mExp" type="date"><div style="display:flex;gap:6px"><input id="mMrp" type="number" placeholder="MRP ₹"><input id="mQty" type="number" placeholder="Qty"></div><button class="btn" style="background:#059669" onclick="addMed()">✅ Save Medicine</button></div></div>
+  <div id="p1" style="display:none"><div class="card"><b style="color:#38bdf8">📷 Wholesale Bill Photo Auto-Entry:</b><p style="font-size:.78rem;color:#94a3b8;margin-top:4px">ହୋଲସେଲର୍ ବିଲ୍ ର ଫଟୋ ଉଠାନ୍ତୁ—AI ଆପେଆପେ ସମସ୍ତ ଔଷଧ ଓ Expiry Date ସେଭ୍ କରିଦେବ!</p><input type="file" id="bFile" accept="image/*" onchange="scanBill(this)"><div id="scanMsg" style="margin-top:10px;color:#34d399;font-size:.85rem"></div></div></div>
+  <div id="p2" style="display:none"><div class="card"><b style="color:#38bdf8">🗣️ ଓଡ଼ିଆ ଔଷଧ ବୁଝାଳି AI (Odia Medicine Guide):</b><textarea id="aiQ" rows="2" placeholder="ଔଷଧର ନାଁ ଲେଖନ୍ତୁ କିମ୍ବା ଫଟୋ ଦିଅନ୍ତୁ..."></textarea><input type="file" id="mFile" accept="image/*" onchange="readMedImg(this)"><button class="btn" style="background:#0284c7" onclick="askPh()">🔍 ଓଡ଼ିଆରେ ବୁଝନ୍ତୁ</button><div id="aiOut" style="margin-top:10px;white-space:pre-wrap;font-size:.9rem;line-height:1.6;color:#e2e8f0"></div></div><div class="card" style="border-color:#22c55e"><b style="color:#4ade80">📲 ଘରେ ବସି ଔଷଧ ମଗାନ୍ତୁ (Customer WhatsApp Order):</b><input id="cOrd" placeholder="ଗ୍ରାହକଙ୍କ ନାମ ଓ ଔଷଧର ନାଁ ଲେଖନ୍ତୁ..."><button class="btn" style="background:#16a34a" onclick="waOrd()">📲 Send Order on WhatsApp</button></div></div>
+</div>
+<script>
+const B=atob("aHR0cHM6Ly9kYWxpbWVkaS1icmFpbi5zYXBhbnBhdHJhNzkud29ya2Vycy5kZXY=");
+const WA=atob("aHR0cHM6Ly9hcGkud2hhdHNhcHAuY29tL3NlbmQ/dGV4dD0=");
+let mImg=null;
+function sw(n){[0,1,2].forEach(i=>{document.getElementById("p"+i).style.display=i===n?"block":"none";document.getElementById("t"+i).classList.toggle("act",i===n);});}
+async function loadStock(){const r=await fetch(B);const d=await r.json();const el=document.getElementById("sList");if(!d.stock||!d.stock.length){el.innerHTML="<p style='color:#94a3b8'>No medicines added yet. Scan a bill photo!</p>";return;}const soon=new Date(Date.now()+45*86400000).toISOString().slice(0,10);el.innerHTML=d.stock.map(x=>`<div class="row ${x.expiry_date<=soon?'exp-red':''}"><div><b>${x.med_name}</b><div style="font-size:.74rem;color:${x.expiry_date<=soon?'#f87171':'#94a3b8'}">Exp: ${x.expiry_date} ${x.expiry_date<=soon?'⚠️ EXPIRING SOON':''} | MRP: ₹${x.mrp}</div></div><button onclick="delM(${x.id})" style="background:#dc2626;color:#fff;border:none;padding:4px 8px;border-radius:6px">✕</button></div>`).join("");}
+loadStock();
+async function addMed(){await fetch(B,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:"add",med_name:document.getElementById("mNam").value,expiry_date:document.getElementById("mExp").value,mrp:document.getElementById("mMrp").value,qty:document.getElementById("mQty").value})});document.getElementById("mNam").value="";loadStock();}
+async function delM(id){await fetch(B,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:"del",id})});loadStock();}
+function scanBill(el){const f=el.files[0];if(!f)return;document.getElementById("scanMsg").innerText="⏳ AI ବିଲ୍ ପଢ଼ୁଛି...";const r=new FileReader();r.onload=async v=>{const res=await fetch(B,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:"scan",image:v.target.result})});const d=await res.json();document.getElementById("scanMsg").innerText="✅ "+d.added+"ଟି ଔଷଧ ଆପେଆପେ ସେଭ୍ ହୋଇଗଲା!";loadStock();};r.readAsDataURL(f);}
+function readMedImg(el){const f=el.files[0];if(!f)return;const r=new FileReader();r.onload=v=>{mImg=v.target.result;};r.readAsDataURL(f);}
+async function askPh(){document.getElementById("aiOut").innerText="⏳ ଓଡ଼ିଆରେ ବୁଝାଉଛି...";const r=await fetch(B,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({question:document.getElementById("aiQ").value,image:mImg})});const d=await r.json();mImg=null;document.getElementById("aiOut").innerText=d.choices?.[0]?.message?.content||"Error";}
+function waOrd(){window.open(WA+encodeURIComponent("ନମସ୍କାର Dali Medicine Store! ମୁଁ ଏହି ଔଷଧ ଅର୍ଡର୍ କରିବାକୁ ଚାହୁଁଛି: "+document.getElementById("cOrd").value),"_blank");}
+</script>
+</body>
+</html>
